@@ -1,0 +1,14 @@
+# Configurações locais do WebStorm
+/.idea/
+
+# Dependências
+node_modules/
+
+# Builds
+/frontend/dist/
+/backend/dist/
+
+# Ficheiros locais de ambiente
+.env
+.env.*
+!.env.example
