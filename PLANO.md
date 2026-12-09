@@ -16,7 +16,7 @@
 
 - O site antigo continua publicado e deve permanecer separado.
 
-- Backend inicializado em `backend/`; Express `5.3.0` instalado e `GET /api/health` testado com sucesso. SQLite, restantes endpoints, autenticação e novo deploy Netlify ainda não implementados.
+- Backend inicializado em `backend/`; Express `5.3.0` e `better-sqlite3` `13.2.0` instalados. `GET /api/health` responde após o arranque da ligação SQLite; as tabelas `categorias` e `terapias` foram verificadas. Restantes endpoints, dados de exemplo, autenticação e novo deploy Netlify ainda não implementados.
 
 - Ambiente confirmado pelo Bruno em 09/12/2026: Node.js `v24.21.0` e npm `11.19.0`.
 
@@ -47,7 +47,7 @@
 - [x] **1.2 — Preparar pasta e configuração do backend.** Criados `backend/` e `backend/package.json` com `npm init -y` em 09/12/2026; não foram instaladas dependências.
 - [x] **1.3 — Primeiro endpoint.** Criado `backend/index.js` com a rota `GET /api/health`; script `npm start` configurado e resposta JSON testada em `http://localhost:3000/api/health` em 09/12/2026. A rota `/` não está definida e responde `Cannot GET /`, como esperado.
 
-- [ ] **1.4 — Ligar SQLite.** Criar a ligação a SQLite com `better-sqlite3` e definir tabelas `categorias` e `terapias`, incluindo a relação 1:N e a integridade necessária.
+- [x] **1.4 — Ligar SQLite.** Instalado `better-sqlite3` `13.2.0`; criado `backend/database.js` para abrir `backend/database.sqlite`, ativar chaves estrangeiras e criar as tabelas `categorias` e `terapias` com relação 1:N. `backend/index.js` carrega a ligação; tabelas e rota health verificadas. `backend/database.sqlite` está excluído pelo `.gitignore`.
 
 - [ ] **1.5 — Dados de exemplo.** Inserir categorias e terapias de teste coerentes e confirmar que permanecem disponíveis após reiniciar o servidor.
 
@@ -123,5 +123,5 @@
 
 ## Próximo passo proposto
 
-**Passo 1.4:** explicar a função de `better-sqlite3` e pedir aprovação antes da instalação; depois, criar a ligação SQLite e definir as tabelas `categorias` e `terapias` com a relação 1:N. Não adicionar ainda dados de exemplo nem endpoints de leitura.
+**Passo 1.5:** explicar e inserir dados de exemplo nas tabelas `categorias` e `terapias`; testar que permanecem disponíveis depois de parar e reiniciar o servidor. Não criar ainda endpoints de leitura.
 
