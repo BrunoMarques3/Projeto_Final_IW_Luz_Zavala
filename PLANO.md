@@ -16,7 +16,7 @@
 
 - O site antigo continua publicado e deve permanecer separado.
 
-- Backend inicializado em `backend/`; Express `5.3.0` e `better-sqlite3` `13.2.0` instalados. `GET /api/health` responde após o arranque da ligação SQLite; as tabelas `categorias` e `terapias` foram verificadas. Restantes endpoints, dados de exemplo, autenticação e novo deploy Netlify ainda não implementados.
+- Backend inicializado em `backend/`; Express `5.3.0` e `better-sqlite3` `13.2.0` instalados. `GET /api/health` responde; as tabelas `categorias` e `terapias` e dois registos de teste de cada entidade foram verificados, incluindo a persistência após reiniciar o servidor. Restantes endpoints, autenticação e novo deploy Netlify ainda não implementados.
 
 - Ambiente confirmado pelo Bruno em 09/12/2026: Node.js `v24.21.0` e npm `11.19.0`.
 
@@ -49,7 +49,7 @@
 
 - [x] **1.4 — Ligar SQLite.** Instalado `better-sqlite3` `13.2.0`; criado `backend/database.js` para abrir `backend/database.sqlite`, ativar chaves estrangeiras e criar as tabelas `categorias` e `terapias` com relação 1:N. `backend/index.js` carrega a ligação; tabelas e rota health verificadas. `backend/database.sqlite` está excluído pelo `.gitignore`.
 
-- [ ] **1.5 — Dados de exemplo.** Inserir categorias e terapias de teste coerentes e confirmar que permanecem disponíveis após reiniciar o servidor.
+- [x] **1.5 — Dados de exemplo.** Criado `backend/inserir_dados.js` e o script npm `dados`; inseridas duas categorias e duas terapias de teste. Uma verificação impede duplicados. A consulta JOIN confirmou a relação e a persistência após reiniciar o servidor.
 
 - [ ] **1.6 — Leitura de terapias.** Implementar e testar `GET /api/terapias`.
 
@@ -123,5 +123,5 @@
 
 ## Próximo passo proposto
 
-**Passo 1.5:** explicar e inserir dados de exemplo nas tabelas `categorias` e `terapias`; testar que permanecem disponíveis depois de parar e reiniciar o servidor. Não criar ainda endpoints de leitura.
+**Passo 1.6:** criar `GET /api/terapias` para consultar as terapias SQLite e devolver JSON; explicar a consulta SQL e testar a resposta HTTP localmente. Não alterar ainda o frontend.
 

@@ -8,7 +8,7 @@ Uma linha por decisão, incluindo motivo e alternativa não escolhida. Quando o 
 
 - **D-01 — Trabalho individual.** Decisão: Bruno desenvolve sozinho. **Motivo:** modalidade definida pelo aluno. **Alternativa não escolhida:** trabalho em grupo.
 - **D-02 — Frontend em React + Vite, dentro de `frontend/`.** **Motivo:** React é requisito do enunciado e Vite já foi inicializado e executado localmente. **Alternativa não escolhida:** continuar o site escolar em HTML/CSS/JavaScript puro ou usar outro framework; manter o site original separado.
-- **D-03 — API REST própria em Node.js + Express, com SQLite através de `better-sqlite3`, dentro de `backend/`.** **Motivo:** decisão explícita do aluno; a API deve ser explicável na defesa e não depender de serviços pagos. **Alternativa não escolhida agora:** Sheety. **Estado:** projeto Node inicializado; Express `5.3.0` e `better-sqlite3` `13.2.0` instalados com aprovação. A ligação SQLite e as tabelas `categorias` e `terapias` estão implementadas e testadas; faltam dados de exemplo e restantes endpoints.
+- **D-03 — API REST própria em Node.js + Express, com SQLite através de `better-sqlite3`, dentro de `backend/`.** **Motivo:** decisão explícita do aluno; a API deve ser explicável na defesa e não depender de serviços pagos. **Alternativa não escolhida agora:** Sheety. **Estado:** projeto Node inicializado; Express `5.3.0` e `better-sqlite3` `13.2.0` instalados com aprovação. Ligação SQLite, tabelas e dados de exemplo estão implementados e testados; faltam restantes endpoints.
 - **D-04 — Sheety apenas como plano B se Bruno o pedir.** **Motivo:** não substituir a API própria escolhida nesta fase. **Alternativa não escolhida:** começar já com Sheety.
 - **D-05 — Comunicação React–API centralizada em `frontend/src/services/api.js`.** **Motivo:** os componentes não devem chamar a API diretamente; centralizar os pedidos num módulo torna o fluxo mais fácil de entender e manter. **Alternativa não escolhida:** usar chamadas `fetch` dispersas pelos componentes.
 - **D-06 — Entidades `Categorias` e `Terapias`, com relação 1:N.** **Motivo:** cumprir a solução intermédia com duas entidades relacionadas e representar a organização do catálogo. **Alternativa não escolhida:** manter uma única entidade sem relação; regras e campos definitivos ainda por confirmar.
@@ -24,12 +24,12 @@ Uma linha por decisão, incluindo motivo e alternativa não escolhida. Quando o 
 - **D-16 — Inicialização do backend com `npm init -y`.** Decisão: gerar `backend/package.json` com as opções padrão, incluindo `type: commonjs`, sem instalar dependências. **Motivo:** criar a configuração mínima do projeto Node antes de iniciar a API. **Alternativa não escolhida:** instalar dependências no mesmo passo.
 - **D-17 — Express `5.3.0` para a API.** Decisão: instalar Express após aprovação do Bruno e usá-lo para criar o servidor e a rota `GET /api/health`, testada em `http://localhost:3000/api/health`. **Motivo:** implementar a API REST própria em Node.js. **Alternativa não escolhida:** usar o servidor HTTP nativo do Node nesta primeira rota.
 - **D-18 — SQLite local com `better-sqlite3` `13.2.0`.** Decisão: instalar a dependência após aprovação; abrir `backend/database.sqlite` em `backend/database.js`, ativar chaves estrangeiras e criar `categorias` e `terapias`, ligadas por `categoria_id`. A base local é ignorada em `.gitignore`. **Motivo:** persistir dados localmente e cumprir a relação 1:N sem servidor de bases de dados. **Alternativa não escolhida:** usar um serviço de base de dados externo.
+- **D-19 — Dados de teste inseridos por script npm `dados`.** Decisão: criar `backend/inserir_dados.js`, executado por `npm run dados`, para inserir duas categorias e duas terapias de teste, evitando duplicação quando já existem categorias. A consulta confirmou a relação e a persistência após reinício do servidor. **Motivo:** testar a base sem misturar exemplos com a inicialização da API. **Alternativa não escolhida:** inserir automaticamente os dados sempre que o servidor arranca.
 
 ## Decisões ainda em aberto
 
 - Porta local, origem CORS e forma mais simples de resolver CORS sem adicionar dependências sem aprovação.
 - Esquema SQLite definitivo, campos e validações.
-- Estratégia de criação da base de dados e inserção/atualização dos dados de exemplo.
 - Autenticação do administrador: sessão/cookie ou outra solução, criação da conta e ciclo de vida da sessão.
 - Regra para apagar uma categoria que ainda tenha terapias.
 - Pesquisa/paginação: campos pesquisados, parâmetros, limite de página e resposta da API.
