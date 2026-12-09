@@ -4,7 +4,7 @@
 **Modalidade:** individual
 **Objetivo:** solução intermédia do enunciado; avançada apenas se sobrar tempo
 **Última atualização:** 09/12/2026
-**Estado do documento no repositório local:** por copiar para a raiz de `Projeto_Final_IW_Luz_Zavala`.
+**Estado do documento no repositório local:** presentes na raiz do repositório e integrados em `main` e `develop`, conforme confirmado pelo Bruno.
 
 ## Estado conhecido
 
@@ -16,7 +16,7 @@
 
 - O site antigo continua publicado e deve permanecer separado.
 
-- Backend, SQLite, endpoints, autenticação e novo deploy Netlify ainda não confirmados como implementados.
+- Backend inicializado em `backend/` com `package.json`; Express, SQLite, endpoints, autenticação e novo deploy Netlify ainda não confirmados como implementados.
 
 - Ambiente confirmado pelo Bruno em 09/12/2026: Node.js `v24.21.0` e npm `11.19.0`.
 
@@ -44,7 +44,7 @@
 
 - [x] **1.1 — Confirmar ambiente Node.js.** Verificado no terminal do WebStorm em 09/12/2026: Node.js `v24.21.0` e npm `11.19.0`.
 
-- [ ] **1.2 — Preparar pasta e configuração do backend.** Criar `backend/` e os ficheiros iniciais do projeto Node. Antes de instalar cada dependência, explicar a função e pedir autorização conforme a regra definida.
+- [x] **1.2 — Preparar pasta e configuração do backend.** Criados `backend/` e `backend/package.json` com `npm init -y` em 09/12/2026; não foram instaladas dependências.
 - [ ] **1.3 — Primeiro endpoint.** Criar uma API Express mínima com `GET /api/health` e confirmar a resposta localmente.
 
 - [ ] **1.4 — Ligar SQLite.** Criar a ligação a SQLite com `better-sqlite3` e definir tabelas `categorias` e `terapias`, incluindo a relação 1:N e a integridade necessária.
@@ -123,5 +123,5 @@
 
 ## Próximo passo proposto
 
-**Passo 1.2:** preparar a pasta `backend/` e a configuração inicial do projeto Node, sem instalar dependências nem escrever lógica da API ainda. Antes de começar, explicar os ficheiros/configuração a criar e esperar pelo OK do Bruno.
+**Passo 1.3:** explicar e justificar a dependência Express e pedir aprovação antes da instalação; depois, criar uma API mínima com `GET /api/health` e testar a resposta localmente. Não incluir SQLite nem outros endpoints neste passo.
 
