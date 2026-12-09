@@ -16,7 +16,7 @@
 
 - O site antigo continua publicado e deve permanecer separado.
 
-- Backend inicializado em `backend/` com `package.json`; Express, SQLite, endpoints, autenticação e novo deploy Netlify ainda não confirmados como implementados.
+- Backend inicializado em `backend/`; Express `5.3.0` instalado e `GET /api/health` testado com sucesso. SQLite, restantes endpoints, autenticação e novo deploy Netlify ainda não implementados.
 
 - Ambiente confirmado pelo Bruno em 09/12/2026: Node.js `v24.21.0` e npm `11.19.0`.
 
@@ -45,7 +45,7 @@
 - [x] **1.1 — Confirmar ambiente Node.js.** Verificado no terminal do WebStorm em 09/12/2026: Node.js `v24.21.0` e npm `11.19.0`.
 
 - [x] **1.2 — Preparar pasta e configuração do backend.** Criados `backend/` e `backend/package.json` com `npm init -y` em 09/12/2026; não foram instaladas dependências.
-- [ ] **1.3 — Primeiro endpoint.** Criar uma API Express mínima com `GET /api/health` e confirmar a resposta localmente.
+- [x] **1.3 — Primeiro endpoint.** Criado `backend/index.js` com a rota `GET /api/health`; script `npm start` configurado e resposta JSON testada em `http://localhost:3000/api/health` em 09/12/2026. A rota `/` não está definida e responde `Cannot GET /`, como esperado.
 
 - [ ] **1.4 — Ligar SQLite.** Criar a ligação a SQLite com `better-sqlite3` e definir tabelas `categorias` e `terapias`, incluindo a relação 1:N e a integridade necessária.
 
@@ -123,5 +123,5 @@
 
 ## Próximo passo proposto
 
-**Passo 1.3:** explicar e justificar a dependência Express e pedir aprovação antes da instalação; depois, criar uma API mínima com `GET /api/health` e testar a resposta localmente. Não incluir SQLite nem outros endpoints neste passo.
+**Passo 1.4:** explicar a função de `better-sqlite3` e pedir aprovação antes da instalação; depois, criar a ligação SQLite e definir as tabelas `categorias` e `terapias` com a relação 1:N. Não adicionar ainda dados de exemplo nem endpoints de leitura.
 
