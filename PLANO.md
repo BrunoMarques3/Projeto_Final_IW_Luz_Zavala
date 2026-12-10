@@ -53,11 +53,11 @@
 
 - [x] **1.6 — Leitura de terapias.** Implementada em `backend/index.js` a rota `GET /api/terapias`, com consulta SQL `JOIN` entre `terapias` e `categorias`. Testada em `http://localhost:3000/api/terapias`; devolveu as duas terapias com as respetivas categorias.
 
-- [x] **1.7 — Cliente API do frontend.** Criado `frontend/src/services/api.js` com `getTerapias()`, usando `fetch`, verificação de `response.ok` e conversão para JSON. `npm run lint` passou; após `npm audit fix`, `npm audit` indicou zero vulnerabilidades. A função ainda não foi chamada por um componente.
+- [x] **1.7 — Cliente API do frontend.** Criado `frontend/src/services/api.js` com `getTerapias()`, usando `fetch`, verificação de `response.ok` e conversão para JSON. `npm run lint` passou; após `npm audit fix`, `npm audit` indicou zero vulnerabilidades.
 
-- [ ] **1.8 — Primeiro fluxo completo.** O React obtém a lista pelo `api.js` e mostra-a. Resolver CORS com a opção mais pequena adequada; pedir aprovação antes de instalar uma dependência nova.
+- [x] **1.8 — Primeiro fluxo completo.** O React chama `getTerapias()` através de `frontend/src/services/api.js` e apresenta carregamento, erro ou lista. O proxy do Vite encaminha `/api` para `http://localhost:3000` durante o desenvolvimento; não foi instalada nenhuma dependência.
 
-- [ ] **1.9 — Verificação manual.** Confirmar o fluxo React → `api.js` → API → SQLite e registar os passos e o resultado.
+- [x] **1.9 — Verificação manual.** Bruno confirmou no browser as duas terapias e categorias, após iniciar frontend e backend. `npm run lint` terminou sem erros.
 
 **Critério de conclusão da fase:** endpoint de health a responder, SQLite com as duas tabelas e dados de exemplo, listagem obtida do backend pelo módulo `api.js` e apresentada em React. Código explicado pelo Bruno e teste manual repetível.
 
@@ -123,5 +123,4 @@
 
 ## Próximo passo proposto
 
-**Passo 1.8:** chamar `getTerapias()` a partir de um componente React e mostrar a lista obtida; verificar a chamada entre `localhost:5173` e `localhost:3000` e resolver CORS pela opção mais simples, sem dependência nova sem aprovação.
-
+**Passo 2.1:** confirmar os campos e regras das terapias a partir do conteúdo real do site e do enunciado. Não iniciar alterações de código sem aprovação do Bruno.

@@ -1,5 +1,5 @@
-//Guarda numa constante a rota base da API do backend
-const API_BASE_URL = 'http://localhost:3000/api';
+//Guarda a rota base da API do backend num endereço relativo
+const API_BASE_URL = '/api'//antigo:const API_BASE_URL = 'http://localhost:3000/api';
 
 //função assincrona para consultar as terapias(permite tempo de espera)
 export async function getTerapias() {
