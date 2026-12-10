@@ -3,7 +3,7 @@
 **Projeto:** Luz de la Rosa
 **Modalidade:** individual
 **Objetivo:** solução intermédia do enunciado; avançada apenas se sobrar tempo
-**Última atualização:** 09/12/2026
+**Última atualização:** 10/12/2026
 **Estado do documento no repositório local:** presentes na raiz do repositório e integrados em `main` e `develop`, conforme confirmado pelo Bruno.
 
 ## Estado conhecido
@@ -16,7 +16,7 @@
 
 - O site antigo continua publicado e deve permanecer separado.
 
-- Backend inicializado em `backend/`; Express `5.3.0` e `better-sqlite3` `13.2.0` instalados. `GET /api/health` responde; as tabelas `categorias` e `terapias` e dois registos de teste de cada entidade foram verificados, incluindo a persistência após reiniciar o servidor. Restantes endpoints, autenticação e novo deploy Netlify ainda não implementados.
+- Backend inicializado em `backend/`; Express `5.3.0` e `better-sqlite3` `13.2.0` instalados. `GET /api/health` e `GET /api/terapias` testados; o segundo devolve terapia e categoria em JSON. As tabelas e os dados de teste persistem após reiniciar o servidor. Restantes endpoints, autenticação e novo deploy Netlify ainda não implementados.
 
 - Ambiente confirmado pelo Bruno em 09/12/2026: Node.js `v24.21.0` e npm `11.19.0`.
 
@@ -51,7 +51,7 @@
 
 - [x] **1.5 — Dados de exemplo.** Criado `backend/inserir_dados.js` e o script npm `dados`; inseridas duas categorias e duas terapias de teste. Uma verificação impede duplicados. A consulta JOIN confirmou a relação e a persistência após reiniciar o servidor.
 
-- [ ] **1.6 — Leitura de terapias.** Implementar e testar `GET /api/terapias`.
+- [x] **1.6 — Leitura de terapias.** Implementada em `backend/index.js` a rota `GET /api/terapias`, com consulta SQL `JOIN` entre `terapias` e `categorias`. Testada em `http://localhost:3000/api/terapias`; devolveu as duas terapias com as respetivas categorias.
 
 - [ ] **1.7 — Cliente API do frontend.** Criar `frontend/src/services/api.js`; os componentes React usam este módulo para comunicar com a API, não fazem chamadas `fetch` diretamente.
 
@@ -123,5 +123,5 @@
 
 ## Próximo passo proposto
 
-**Passo 1.6:** criar `GET /api/terapias` para consultar as terapias SQLite e devolver JSON; explicar a consulta SQL e testar a resposta HTTP localmente. Não alterar ainda o frontend.
+**Passo 1.7:** criar `frontend/src/services/api.js` para centralizar no frontend o pedido HTTP a `GET /api/terapias`; explicar a função de `fetch` e testar o módulo sem espalhar chamadas pelos componentes. Não adicionar dependências sem justificação e aprovação.
 

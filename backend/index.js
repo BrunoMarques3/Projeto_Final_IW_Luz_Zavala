@@ -1,5 +1,5 @@
 const express = require('express');
-require('./database');
+const db = require('./database'); // antigo : require('./database');
 const app = express();
 //Porta que é iniciada no localhost
 const PORT = 3000;
@@ -11,6 +11,22 @@ app.get('/api/health', (req, res) => {
         message: 'API Luz de la Rosa está ativa'
     });
 });
+//Acesso a consulta de terapias com a sua respetiva categoria
+app.get('/api/terapias', (req, res) => {
+    const terapias = db.prepare(`
+    SELECT
+      terapias.id,
+      terapias.nome,
+      categorias.nome AS categoria
+    FROM terapias
+    JOIN categorias
+      ON terapias.categoria_id = categorias.id
+    ORDER BY terapias.id
+  `).all();
+
+    res.json(terapias);
+});
+
 
 //mensagem apresentada na consola ao fazer npm start
 app.listen(PORT, () => {
