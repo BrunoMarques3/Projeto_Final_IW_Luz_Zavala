@@ -8,7 +8,7 @@
 
 ## Estado conhecido
 
-- `frontend/` com React + Vite criado e a correr localmente em `http://localhost:5173`.
+- `frontend/` com React + Vite; dependências instaladas. `npm run lint` passou e `npm audit` indicou zero vulnerabilidades após correção do lockfile.
 
 - ESLint selecionado; Vite DevTools não instalado.
 
@@ -53,7 +53,7 @@
 
 - [x] **1.6 — Leitura de terapias.** Implementada em `backend/index.js` a rota `GET /api/terapias`, com consulta SQL `JOIN` entre `terapias` e `categorias`. Testada em `http://localhost:3000/api/terapias`; devolveu as duas terapias com as respetivas categorias.
 
-- [ ] **1.7 — Cliente API do frontend.** Criar `frontend/src/services/api.js`; os componentes React usam este módulo para comunicar com a API, não fazem chamadas `fetch` diretamente.
+- [x] **1.7 — Cliente API do frontend.** Criado `frontend/src/services/api.js` com `getTerapias()`, usando `fetch`, verificação de `response.ok` e conversão para JSON. `npm run lint` passou; após `npm audit fix`, `npm audit` indicou zero vulnerabilidades. A função ainda não foi chamada por um componente.
 
 - [ ] **1.8 — Primeiro fluxo completo.** O React obtém a lista pelo `api.js` e mostra-a. Resolver CORS com a opção mais pequena adequada; pedir aprovação antes de instalar uma dependência nova.
 
@@ -123,5 +123,5 @@
 
 ## Próximo passo proposto
 
-**Passo 1.7:** criar `frontend/src/services/api.js` para centralizar no frontend o pedido HTTP a `GET /api/terapias`; explicar a função de `fetch` e testar o módulo sem espalhar chamadas pelos componentes. Não adicionar dependências sem justificação e aprovação.
+**Passo 1.8:** chamar `getTerapias()` a partir de um componente React e mostrar a lista obtida; verificar a chamada entre `localhost:5173` e `localhost:3000` e resolver CORS pela opção mais simples, sem dependência nova sem aprovação.
 
